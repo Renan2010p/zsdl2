@@ -1,0 +1,16 @@
+.{
+    .name = .zsdl2,
+    .version = "2.32.10",
+    .fingerprint = 0x428b16d62bcb7cde,
+    .minimum_zig_version = "0.16.0",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "include",
+        "src",
+        "LICENSE.txt",
+        "README.md",
+        "test",
+    },
+}
