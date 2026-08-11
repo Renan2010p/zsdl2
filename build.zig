@@ -386,6 +386,14 @@ pub fn createSdl2(
 
     mod.addIncludePath(b.path("include"));
 
+    // On the BSDs, X11 headers live in /usr/local/include rather than
+    // /usr/include.
+    if (options.enable_x11 and (os == .freebsd or os == .netbsd or
+        os == .openbsd or os == .dragonfly))
+    {
+        mod.addIncludePath(.{ .cwd_relative = "/usr/local/include" });
+    }
+
     // System libraries / frameworks per platform.
     switch (os) {
         .linux => {
